@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio de Redações</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Novo esquema de cores moderno azul e laranja */
+            --primary-bg: #f0f4f8;
+            --secondary-bg: #ffffff;
+            --primary-color: #1e3a5f;
+            --accent-color: #ff6b35;
+            --tertiary-color: #4a90e2;
+            --text-dark: #2a2a2a;
+            --text-light: #5a5a5a;
+            --border-color: #d6e1ea;
+            --hover-bg: #f8fbfd;
+        }
+
+        body {
+            font-family: 'Georgia', 'Garamond', serif;
+            background-color: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 12px rgba(30, 58, 95, 0.08);
+        }
+
+        header nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 4rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Filtros */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.8rem;
+            background: var(--secondary-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--tertiary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 8px 16px rgba(30, 58, 95, 0.2);
+        }
+
+        /* Grid de Redações */
+        .redacoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .redacao-card {
+            background: var(--secondary-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: slideUp 0.5s ease;
+            box-shadow: 0 4px 12px rgba(30, 58, 95, 0.06);
+        }
+
+        .redacao-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-12px);
+            box-shadow: 0 16px 32px rgba(255, 107, 53, 0.15);
+        }
+
+        .card-header {
+            padding: 1.8rem;
+            border-bottom: 2px solid var(--border-color);
+            background: linear-gradient(135deg, rgba(30, 58, 95, 0.05), rgba(74, 144, 226, 0.05));
+        }
+
+        .card-category {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.7rem;
+            color: var(--primary-color);
+            line-height: 1.4;
+        }
+
+        .card-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .card-body {
+            padding: 1.8rem;
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-body p {
+            color: var(--text-light);
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+        }
+
+        .card-footer {
+            padding: 1.2rem 1.8rem;
+            background: var(--hover-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-btn {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+
+        .read-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .word-count {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 58, 95, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 25px 50px rgba(30, 58, 95, 0.2);
+        }
+
+        .modal-header {
+            padding: 2.5rem;
+            border-bottom: 2px solid var(--border-color);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .modal-meta {
+            display: flex;
+            gap: 2.5rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 0.95rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 0;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .redacao-content {
+            color: var(--text-dark);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .redacao-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: var(--text-light);
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-color), rgba(30, 58, 95, 0.8));
+            border-top: 2px solid var(--tertiary-color);
+            padding: 3rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 5rem;
+        }
+
+        footer p {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header {
+                padding: 0.75rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            main {
+                padding: 6rem 1rem 4rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .redacoes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                max-height: 95vh;
+            }
+
+            .modal-header {
+                padding: 1.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">✦ REDAÇÕES</div>
+            <ul class="nav-links">
+    <li><a href="#home">Início</a></li>
+    <li><a href="#redacoes">Redações</a></li>
+    <li><a href="https://www.instagram.com/_leo.santsss/" target="_blank">Contato</a></li>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Redações dos 100 dias</h1>
+            <p>Todas as minhas Redações</p>
+        </section>
+
+        <!-- Filtros -->
+        <div class="filters">
+            <button class="filter-btn" data-filter="Redação">Redação</button>
+        </div>
+
+        <!-- Grid de Redações -->
+        <section id="redacoes" class="redacoes-grid"></section>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="redacaoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-meta">
+                        <span id="modalCategory"></span>
+                        <span id="modalDate"></span>
+                        <span id="modalWords"></span>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="fecharModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="redacao-content" id="modalBodyContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contato">
+        <p>&copy; Leonardo 3F</p>
+    </footer>
+
+    <script>
+        const redacoes = [
+            {
+                id: 1,
+                titulo: "Por Que os Procedimentos Estéticos Estão Aumentando Entre os Jovens?",
+                categoria: "Redação",
+                data: "2025-01-15",
+                resumo: "Investigação sobre o crescimento vertiginoso da busca por intervenções estéticas entre adolescentes e jovens adultos.",
+                conteudo: `Jamais na história humana tantos jovens buscaram modificar seus corpos cirurgicamente. Rinoplastias, preenchimentos labiais, harmonizações faciais tornaram-se ritos de passagem contemporâneos. Adolescentes economizam mesadas para procedimentos que antes eram exclusivos de celebridades ou indivíduos de meia-idade. Este fenômeno revela crise profunda na relação entre juventude, autoimagem e pressões sociais.
+
+Redes sociais funcionam como catalisadores cruciais. Aplicativos como Instagram e TikTok criaram cultura de exposição constante onde aparência é capital social primário. Filtros digitais estabelecem padrões de beleza impossíveis, modificando proporções faciais de maneira que apenas cirurgia poderia replicar na realidade. Quando jovens comparam rostos reais com versões algoritmicamente "melhoradas", emergência estética parece inevitável.
+
+Celebridades e influenciadores amplificam o fenômeno. Personalidades digitais documentam procedimentos cosméticos como conteúdo aspiracional, minimizando riscos enquanto exibem resultados. Transformações dramáticas geram engajamento massivo, criando incentivos perversos. Jovens seguidores absorvem mensagem implícita: corpo natural é rascunho imperfeito aguardando correção técnica.
+
+Democratização financeira facilitou acesso. Clínicas oferecem parcelamentos extensos, tornando procedimentos de milhares de reais acessíveis através de pequenas mensalidades. Barreiras econômicas que historicamente limitavam cirurgias estéticas a elites evaporaram. Agora, adolescentes de classe média podem financiar preenchimentos como financiariam smartphones.
+
+Psicologicamente, isso reflete fragilidade identitária. Quando autoestima fundamenta-se exclusivamente em atributos modificáveis, indivíduos entram em perseguição interminável. Cada procedimento promete felicidade mas gera apenas alívio temporário, seguido rapidamente por identificação de nova "imperfeição". Clínicas prosperam precisamente porque satisfação permanente é impossível; sempre haverá próxima assimetria para corrigir.
+
+Reverter esta trajetória demanda múltiplas intervenções: regulamentação estrita de procedimentos em menores, alfabetização midiática sobre manipulação de imagens, e fundamentalmente, cultivo de autoestima baseada em substância interior, não aparência externa.`,
+                palavras: 348
+            },
+            {
+                id: 2,
+                titulo: "Problemas com Acessibilidade e a Inclusão de Pessoas com Deficiências",
+                categoria: "Redação",
+                data: "2025-01-20",
+                resumo: "Exame das barreiras sistêmicas que impedem participação plena de pessoas com deficiências na sociedade.",
+                conteudo: `Sociedade permanece arquitetada para corpos e mentes considerados padrão, marginalizando sistematicamente pessoas com deficiências. Calçadas sem rampas, transportes inacessíveis, edifícios sem elevadores não são omissões acidentais mas expressões de valores coletivos que relegam essas pessoas a cidadania de segunda classe.
+
+Infraestrutura urbana brasileira é hostil por design. Calçadas destruídas forçam cadeirantes a trafegarem em ruas movimentadas arriscando vidas. Ônibus sem plataformas elevatórias funcionais transformam deslocamento básico em odisseia humilhante. Prédios públicos, ironicamente incluindo repartições governamentais, ostentam escadarias monumentais sem alternativas acessíveis. Cada obstáculo físico comunica: vocês não importam.
+
+Mercado laboral pratica discriminação velada mas onipresente. Pessoas com deficiências enfrentam taxas de desemprego múltiplas vezes superiores à população geral, não por incapacidade mas por preconceito sistemático. Empregadores inventam justificativas sobre "adequação cultural" ou "custos adaptativos" quando realidade é desconforto com diferença. Talentos imensuráveis são desperdiçados enquanto empresas clamam escassez de mão de obra qualificada.
+
+Sistema educacional perpetua exclusão. Muitas instituições mantêm segregação através de "classes especiais" que isolam estudantes com deficiências sob pretexto de atenção especializada. Esta separação prejudica todos: estudantes com deficiências perdem convívio social essencial, enquanto demais alunos crescem sem compreender diversidade neurológica e física como variações normais de humanidade.
+
+Tecnologia oferece possibilities revolucionárias frequentemente ignoradas. Softwares leitores de tela, legendas automáticas, interfaces adaptáveis existem mas permanecem subutilizados porque desenvolvedores não priorizam acessibilidade desde concepção. Atitude revela quanto valor é atribuído a esses usuários: quase nenhum.
+
+Transformação genuína transcende legislação. Demanda reconhecimento fundamental: deficiência não é tragédia individual mas consequência de sociedade mal projetada. Ambiente verdadeiramente inclusivo beneficia todos. Rampas servem cadeirantes, pais com carrinhos, idosos com mobilidade reduzida. Design universal não é favor mas inteligência coletiva.`,
+                palavras: 364
+            },
+            {
+                id: 3,
+                titulo: "Principais Fatores que Influenciam a Qualidade de Vida no Bem-Estar da População",
+                categoria: "Redação",
+                data: "2025-02-01",
+                resumo: "Exploração dos elementos fundamentais que determinam bem-estar genuíno além de métricas puramente econômicas.",
+                conteudo: `Prosperidade econômica não equivale a bem-estar humano. Nações com PIB elevado apresentam índices alarmantes de infelicidade, suicídio e fragmentação social. Esta dissonância revela erro fundamental: reduzir qualidade de vida a indicadores financeiros ignora dimensões essenciais da experiência humana.
+
+Saúde integral constitui alicerce inegociável. Acesso universal a cuidados médicos preventivos e curativos determina se populações florescem ou definham. Sistemas que mercantilizam saúde condenam segmentos vulneráveis a sofrimentos evitáveis. Vitalidade física fundamenta-se também em nutrição adequada, atividade corporal regular e descanso suficiente elementos que desigualdade econômica distribui injustamente.
+
+Saúde mental, historicamente negligenciada, merece paridade com saúde física. Depressão, ansiedade e outras condições psicológicas são epidemias silenciosas devastando mesmo contextos materialmente prósperos. Estigma cultural impede busca por tratamento, e sistemas de saúde subfinanciam intervenções psicológicas. Civilização que ignora sofrimento mental de seus membros é fundamentalmente fracassada.
+
+Vínculos sociais significativos são necessidade biológica básica. Pesquisas demonstram que isolamento social danifica saúde equivalentemente a dependência de nicotina. Urbanização moderna fragmentou comunidades tradicionais, criando solidão epidêmica em meio a densidades populacionais máximas. Tecnologia conecta digitalmente mas frequentemente distancia fisicamente, substituindo profundidade relacional por superficialidade algorítmica.
+
+Segurança econômica importa até limite específico. Estudos indicam que além de certo patamar de renda, ganhos adicionais não aumentam felicidade proporcionalmente. Pobreza causa sofrimento imenso, mas riqueza extrema não garante contentamento. Ansiedade financeira corrói bem-estar, mas obsessão acumulativa também.
+
+Trabalho significativo contribui profundamente para senso de propósito. Empregos que oferecem autonomia, permitem desenvolvimento de competências e conectam-se a valores pessoais promovem satisfação. Trabalho alienante, repetitivo e desprovido de significado, mesmo bem remunerado, devasta psique.
+
+Qualidade ambiental é pré-requisito frequentemente esquecido. Poluição atmosférica mata milhões anualmente; ambientes degradados destroem saúde física e mental. Acesso a espaços verdes correlaciona-se fortemente com bem-estar.
+
+Reformular bem-estar coletivo exige revalorizar dimensões negligenciadas: vínculos humanos, saúde holística, significado existencial. Sociedade genuinamente próspera não acumula mais mas garante que todos possam viver plenamente.`,
+                palavras: 382
+            },
+            {
+                id: 4,
+                titulo: "As Mudanças Climáticas no Brasil e Seus Desafios",
+                categoria: "Redação",
+                data: "2025-02-10",
+                resumo: "Análise das consequências específicas da emergência climática para o território e população brasileira.",
+                conteudo: `Colapso climático não é ameaça futura mas realidade presente devastando Brasil. Amazônia, maior regulador climático do planeta, aproxima-se perigosamente de ponto de não-retorno onde transformar-se-á irreversivelmente em savana. Desmatamento acelerado transformou sumidouro de carbono em fonte de emissões. Cada hectare derrubado acelera catástrofe da qual dependemos para sobrevivência.
+
+Eventos extremos multiplicam-se assustadoramente. Secas prolongadas no Nordeste inviabilizam agricultura tradicional; inundações devastadoras no Sul destroem infraestrutura e vidas; ondas de calor urbanas alcançam temperaturas mortais. Padrões climáticos estáveis que sustentaram civilização por milênios colapsam em décadas.
+
+Agronegócio, ironicamente maior responsável por desmatamento, será primeira vítima. Modificações em regimes de chuva inviabilizam cultivos. Secas destroem safras; tempestades intensas causam erosão massiva. Produtores que desmataram para expandir produção descobrirão tardiamente que eliminaram condições climáticas que tornavam agricultura possível.
+
+Cidades brasileiras são vulnerabilidades climáticas materializadas. Infraestrutura foi projetada para clima do século XX, inadequada para realidade atual. Sistemas de drenagem colapsam sob chuvas intensificadas; ilhas de calor urbano tornam verões mortíferos. Populações periféricas, residindo em áreas de risco geológico, pagam preço mais alto em vidas e propriedades perdidas.
+
+Desigualdade social amplifica impacts dramaticamente. Elites possuem climatização artificial, residem em áreas seguras geograficamente, têm recursos para migração. Populações pobres sofrem calor extremo em habitações precárias, vivem em várzeas inundáveis, carecem de recursos para adaptação. Crise climática é simultaneamente crise de justiça social.
+
+Brasil possui potencial único para liderar transição sustentável: recursos renováveis abundantes, biodiversidade incomparável, expertise agrícola avançada. Porém, escolhas políticas sistematicamente privilegiam lucros imediatos sobre sobrevivência de longo prazo.
+
+Reverter trajetória catastrófica demanda transformação radical: cessar completamente desmatamento, restaurar ecossistemas degradados, transicionar para matriz energética renovável, reformular práticas agrícolas. Alternativa é colapso civilizacional progressivo. Não há meio-termo disponível; tempo para ambivalência expirou.`,
+                palavras: 357
+            },
+            {
+                id: 5,
+                titulo: "As Consequências do Descarte de Lixo Eletrônico",
+                categoria: "Redação",
+                data: "2025-02-15",
+                resumo: "Investigação dos impactos ambientais e sanitários causados pelo crescimento exponencial de resíduos tecnológicos.",
+                conteudo: `Cemitérios tecnológicos crescem exponencialmente enquanto sociedade consome e descarta dispositivos eletrônicos em velocidade sem precedentes. Brasil gera anualmente milhões de toneladas de lixo eletrônico, mas recicla porcentagem insignificante. Celulares obsoletos, computadores abandonados, eletrodomésticos descartados contaminam solo, envenenam águas e adoecem comunidades.
+
+Componentes eletrônicos contêm substâncias extremamente tóxicas: chumbo, mercúrio, cádmio, arsênio, retardantes de chama bromados. Descartados inadequadamente em aterros ou lixões, metais pesados infiltram-se em solos, contaminam aquíferos e entram em cadeias alimentares. Comunidades próximas a depósitos apresentam taxas elevadas de câncer, disfunções neurológicas e doenças respiratórias crônicas.
+
+Obsolescência programada agrava exponencialmente o problema. Fabricantes projetam dispositivos para falharem logo após garantias expirarem. Atualizações de software deliberadamente degradam desempenho de aparelhos mais antigos. Lançamentos anuais de novos modelos criam pressão cultural para descartar equipamentos perfeitamente funcionais. Ciclo vicioso beneficia corporações enquanto devasta ecossistemas.
+
+Paradoxalmente, lixo eletrônico contém recursos valiosos: ouro, prata, cobre, elementos terras raras. Smartphones descartados contêm concentrações de ouro superiores a minérios extraídos. Reciclagem adequada recuperaria materiais preciosos, reduzindo necessidade de mineração ambientalmente destrutiva. Porém, infraestrutura de reciclagem é inadequada e processos artesanais expõem trabalhadores a toxinas letais.
+
+Desigualdade global amplifica injustiças. Países desenvolvidos exportam lixo eletrônico para nações empobrecidas, terceirizando contaminação. Comunidades vulneráveis, sem alternativas econômicas viáveis, processam resíduos tóxicos em condições insalubres. Crianças trabalham em lixões queimando plásticos para extrair metais, inalando fumaças carcinogênicas.
+
+Soluções tecnicamente viáveis existem mas demandam vontade política. Legislação deve responsabilizar fabricantes por ciclo de vida completo de produtos. Infraestrutura de coleta seletiva e reciclagem profissional requer investimento público massivo. Consumidores necessitam educação sobre descarte adequado.
+
+Fundamentalmente, sociedade deve abandonar cultura do descartável e abraçar economia circular onde produtos são projetados para longevidade e completa reciclabilidade. Futuro habitável depende de transformar montanhas de lixo em recursos recuperáveis.`,
+                palavras: 384
+            },
+            {
+                id: 6,
+                titulo: "O Consumo de Ultraprocessados e Suas Consequências para a Saúde",
+                categoria: "Redação",
+                data: "2025-02-20",
+                resumo: "Análise crítica dos impactos do consumo crescente de alimentos industrializados sobre saúde coletiva.",
+                conteudo: `Supermercados contemporâneos exibem produtos que mal merecem designação de "alimento". Embalagens vibrantes prometem praticidade mas entregam formulações químicas projetadas cientificamente para viciar. Ultraprocessados dominaram dieta brasileira, e epidemias de obesidade, diabetes e cardiopatias revelam consequências devastadoras.
+
+Ultraprocessados são criações industriais contendo substâncias raramente encontradas em cozinhas: proteínas hidrolisadas, xarope de milho rico em frutose, gorduras hidrogenadas, emulsificantes sintéticos, corantes artificiais. São engenheirados para maximizar palatabilidade através de combinações precisas de sal, açúcar e gordura que sequestram neurobiologia de recompensa. Resistir é neurologicamente difícil; produtos são literalmente projetados para serem irresistíveis.
+
+Corporações alimentícias investem bilhões em neurociência para criar produtos que ativem circuitos de prazer cerebral intensamente. Cada fórmula é calibrada para "ponto de êxtase": combinação exata que produz máximo prazer sensorial com mínima saciedade, garantindo consumo continuado. Esta engenharia de dependência não é acidente mas estratégia deliberada para maximizar vendas.
+
+Consequências para saúde pública são catastróficas. Obesidade tornou-se pandemia global com Brasil incluído. Diabetes tipo 2, historicamente doença de adultos, agora acomete crianças e adolescentes. Doenças cardiovasculares matam milhões prematuramente. Pesquisas estabelecem correlação inequívoca entre consumo de ultraprocessados e estas patologias.
+
+Desigualdade socioeconômica agrava o problema. Alimentos integrais - frutas frescas, vegetais, proteínas de qualidade - custam mais e demandam tempo de preparo. Populações de baixa renda, trabalhando múltiplos empregos, recorrem a ultraprocessados baratos e convenientes por necessidade, não escolha. Assim, doenças dietéticas concentram-se em comunidades mais vulneráveis.
+
+Marketing direcionado a crianças é particularmente predatório. Personagens animados vendem cereais açucarados; propagandas durante programação infantil normalizam refrigerantes. Crianças desenvolvem preferências por produtos nocivos antes de possuírem capacidade crítica para resistir a manipulação comercial.
+
+Enfrentar esta crise demanda coragem política: tributação progressiva de produtos ultraprocessados, regulamentação rigorosa de publicidade especialmente para crianças, rotulagem frontal clara sobre riscos, educação nutricional desde escolas.
+
+Sociedade deve reconhecer que indústria alimentícia prioriza sistematicamente lucro sobre saúde pública. Intervenção regulatória governamental é necessária para proteger populações de produtos deliberadamente projetados para viciar e adoecer consumidores.`,
+                palavras: 402
+            },
+            {
+                id: 7,
+                titulo: "Fatores e Efeitos da Dependência em Jogos de Apostas na Web",
+                categoria: "Redação",
+                data: "2025-02-25",
+                resumo: "Exame do crescimento alarmante de dependência em apostas digitais e suas consequências devastadoras.",
+                conteudo: `Smartphones transformaram-se em cassinos portáteis. Aplicativos de apostas permitem que qualquer pessoa, a qualquer momento, arrisque economias em jogos cuidadosamente projetados para viciar. Publicidade onipresente, frequentemente utilizando celebridades como embaixadores, normaliza comportamento potencialmente destrutivo. Resultado é explosão de vício em apostas, especialmente entre jovens adultos.
+
+Plataformas digitais de apostas empregam mesmas técnicas psicológicas de cassinos físicos, amplificadas por poder computacional: recompensas intermitentes, quase-vitórias que mantêm esperança, ilusão de controle através de escolhas superficiais. Algoritmos sofisticados monitoram comportamento individual, identificando padrões de jogo compulsivo e explorando-os estrategicamente. Quando usuários tentam parar, notificações sedutoras e bônus personalizados reaparecem. Sistema é meticulosamente projetado para manter pessoas apostando até perderem tudo.
+
+Perfil demográfico de vítimas é alarmante. Homens jovens entre 18-35 anos constituem maioria de usuários compulsivos. Cresceram em ambiente digital habituados a gratificação instantânea. Apostas oferecem ilusão de enriquecimento rápido e fácil, alternativa sedutora a trabalho árduo necessário para acumulação legítima de riqueza.
+
+Consequências individuais são devastadoras. Viciados perdem economias inteiras, contraem dívidas insustentáveis, destroem relações familiares e românticas. Taxa de suicídio entre jogadores compulsivos excede significativamente média populacional. Alguns cometem crimes para financiar vício crescente. Famílias inteiras são arrastadas para espirais de desespero financeiro e emocional.
+
+Regulamentação é criminalmente inadequada. Enquanto cassinos físicos enfrentam restrições rigorosas, plataformas digitais operam com liberdade quase irrestrita. Verificação de idade é facilmente burlável por adolescentes. Publicidade satura transmissões esportivas, normalizando apostas como componente natural de assistir futebol. Influenciadores promovem plataformas para audiências jovens sem divulgar adequadamente riscos de dependência.
+
+Indústria argumenta que oferece entretenimento para adultos responsáveis. Porém, dados revelam verdade inconveniente: lucros dependem desproporcionalmente de minoria viciada que aposta compulsivamente. Modelo de negócio fundamenta-se em explorar vulnerabilidade psicológica humana para lucro corporativo.
+
+Combater esta crise emergente exige ação coordenada: proibição completa de publicidade de apostas, restrições tecnológicas de acesso, educação massiva sobre riscos de vício, e fundamentalmente, tratamento acessível para dependentes. Sociedade não pode permanecer passiva enquanto indústria predatória destrói vidas sistematicamente.`,
+                palavras: 422
+            },
+            {
+                id: 8,
+                titulo: "A Importância do Trabalho Voluntário no Combate às Desigualdades Sociais",
+                categoria: "Redação",
+                data: "2025-03-01",
+                resumo: "Reflexão sobre potencial transformador do voluntariado como instrumento de justiça social e coesão comunitária.",
+                conteudo: `Voluntariado representa força transformadora sistematicamente subestimada. Enquanto políticas públicas falham em alcançar populações marginalizadas, voluntários preenchem lacunas essenciais oferecendo desde alfabetização até assistência jurídica em comunidades abandonadas por instituições governamentais. Mais que caridade paternalista, voluntariado genuíno expressa solidariedade que reconstitui tecido social fragmentado por desigualdades abissais.
+
+Em sociedade marcada por segregação socioeconômica extrema, voluntariado constrói pontes entre realidades distantes. Profissionais oferecem expertise especializada para comunidades que jamais teriam acesso comercial: advogados prestam consultoria jurídica gratuita para vítimas de injustiças, médicos atendem em clínicas comunitárias, educadores oferecem tutoria acadêmica. Conhecimento, tradicionalmente concentrado em elites, circula e empodera.
+
+Impacto transcende beneficiários diretos, transformando também voluntários. Confrontar desigualdade visceralmente, não como estatística abstrata mas através de relações humanas concretas, transforma perspectivas fundamentalmente. Pessoa que trabalhou semanalmente com população em situação de rua não consegue mais desumanizá-la. Consciência social expandida frequentemente catalisa ativismo político sustentado e escolhas profissionais orientadas por valores.
+
+Juventude especialmente beneficia-se. Voluntariado oferece educação experiencial que escolas raramente proporcionam: compreensão de realidades sociais diversas, desenvolvimento de empatia profunda, cultivo de senso de propósito. Pesquisas longitudinais indicam que voluntários jovens desenvolvem maior consciência cívica e mantêm engajamento em causas sociais na vida adulta.
+
+Organizações da sociedade civil, sustentadas por voluntários, inovam onde governos falham. Sem burocracia institucional pesada, respondem agilmente a necessidades emergentes. Durante crises - pandemias, desastres naturais - voluntários frequentemente chegam primeiro e permanecem após agências governamentais se retirarem.
+
+Críticos legitimamente argumentam que voluntariado não substitui políticas públicas robustas. Absolutamente correto. Estado deve prover serviços essenciais como obrigação, não caridade. Porém, enquanto aguardamos transformações estruturais que podem demandar gerações, voluntariado oferece alívio imediato a quem sofre agora.
+
+Fomentar cultura de voluntariado demanda reconhecimento social, facilitação institucional através de leis trabalhistas que permitam licenças para voluntariado, e educação desde infância sobre responsabilidade coletiva. Sociedade que valoriza solidariedade sobre individualismo construirá fundação para transformação genuína e sustentável.`,
+                palavras: 388
+            },
+            {
+                id: 9,
+                titulo: "Adultização Infantil: Consequências da Perda Irreparável da Infância",
+                categoria: "Redação",
+                data: "2025-03-05",
+                resumo: "Análise do fenômeno crescente de adultização precoce e seus impactos no desenvolvimento saudável infantil.",
+                conteudo: `Infância contemporânea está sendo sistematicamente roubada. Crianças progressivamente mais jovens são expostas a conteúdos, responsabilidades e pressões apropriadas exclusivamente para adultos. Redes sociais, marketing predatório e expectativas parentais distorcidas transformam infância - período fundamental para desenvolvimento neurológico e emocional - em versão acelerada e ansiosa de vida adulta.
+
+Plataformas digitais são vetores primários desta transformação. TikTok, Instagram e YouTube expõem crianças a conteúdos sexualizados, padrões estéticos inalcançáveis e cultura de performance constante. Meninas pré-adolescentes aplicam rotinas de skincare anti-aging, preocupam-se obsessivamente com "imperfeições" inexistentes, planejam procedimentos estéticos futuros. Infância caracterizada por brincadeiras exploratórias livres é substituída por curadoria ansiosa de persona digital.
+
+Indústria do entretenimento infantil contribui ativamente. Programas televisivos e músicas direcionados a crianças contêm referências românticas e sexuais desenvolvimentalmente inapropriadas. Roupas infantis imitam moda adulta frequentemente de maneira sexualizada. Brinquedos promovem consumismo e obsessão com aparência desde idade tenra. Mensagem subliminar é persistente: infância é fase inferior a ser superada rapidamente.
+
+Pressão acadêmica intensifica dramaticamente o problema. Crianças enfrentam rotinas escolares exaustivas, agendas preenchidas com atividades extracurriculares competitivas, preparação para vestibulares começando no ensino fundamental. Tempo livre não estruturado para brincar - neurologicamente essencial para desenvolvimento cognitivo e emocional - é considerado desperdício improdutivo. Desde cedo, aprendem que valor humano reside em produtividade mensurável.
+
+Em famílias economicamente vulneráveis, adultização manifesta-se diferentemente mas é igualmente destrutiva. Crianças assumem responsabilidades parentais: cuidam de irmãos menores, trabalham informal ou formalmente para complementar renda familiar, administram questões domésticas complexas. Infância é sacrificada por necessidade econômica estrutural.
+
+Consequências psicológicas são profundas e duradouras: ansiedade crônica desde idade precoce, depressão infantil, transtornos alimentares, dificuldade persistente em estabelecer relações interpessoais saudáveis. Crianças forçadas a crescer prematuramente perdem período crucial para desenvolver senso de segurança emocional, criatividade, e capacidade de brincar - habilidades fundamentais para saúde mental adulta.
+
+Neurociência confirma: cérebro infantil necessita de tempo adequado para desenvolver-se saudavelmente. Exposição prematura a estressores adultos prejudica formação de estruturas neurológicas essenciais para regulação emocional e cognitiva.
+
+Reverter tendência exige mobilização coordenada: regular rigorosamente exposição de crianças a redes sociais, limitar drasticamente marketing infantil, proteger tempo de brincar livre em políticas educacionais, educar pais sobre desenvolvimento saudável. Sociedade deve valorizar infância não como mera preparação para produtividade adulta, mas como estágio de vida com valor intrínseco que merece proteção absoluta.`,
+                palavras: 464
+            },
+            {
+                id: 10,
+                titulo: "Caminhos para Combater o Etarismo nas Relações Sociais",
+                categoria: "Redação",
+                data: "2025-03-10",
+                resumo: "Estratégias para enfrentar discriminação baseada em idade e construir sociedade genuinamente intergeracional.",
+                conteudo: `Etarismo - preconceito fundamentado em idade cronológica - permeia sociedade de maneira insidiosa e normalizada. Pessoas idosas são infantilizadas, suas opiniões automaticamente desconsideradas, capacidades sistematicamente subestimadas. Simultaneamente, jovens são desqualificados como inexperientes, suas contribuições minimizadas. Esta segregação geracional artificia empobrece coletividade ao desperdiçar sabedoria acumulada de uns e energia inovadora de outros.
+
+Mercado de trabalho manifesta etarismo brutalmente. Profissionais acima de cinquenta anos enfrentam dificuldades extremas para recolocação, independentemente de qualificações impressionantes. Empregadores presumem - sem evidência empírica - que são menos produtivos, menos adaptáveis tecnologicamente, mais custosos. Paradoxalmente, profissionais jovens talentosos são desqualificados como imaturos, negando-lhes oportunidades merecidas. Competência é desperdiçada em ambos os extremos do espectro etário.
+
+Mídia e publicidade reforçam estereótipos persistentemente. Pessoas idosas, quando representadas, aparecem como frágeis, tecnologicamente incompetentes, ou objetos de piadas condescendentes. Jovens são retratados como superficiais, viciados digitalmente, irresponsáveis. Representações rasas impedem reconhecimento de humanidade complexa existente em todas as idades.
+
+Etarismo é particularmente cruel com mulheres. Enquanto homens "amadurecem" adquirindo distinção, mulheres simplesmente "envelhecem" perdendo valor social. Indústria da beleza lucra bilhões comercializando produtos "anti-idade" - como se envelhecimento fosse patologia a ser curada. Mulheres internalizam mensagem: valor reside exclusivamente em juventude; invisibilidade social é destino inevitável pós-menopausa.
+
+Consequências para saúde mental são significativas e bem documentadas. Pessoas idosas que internalizaram preconceitos etaristas apresentam maior risco de depressão, declínio cognitivo acelerado e mortalidade precoce. Pesquisas longitudinais demonstram que atitudes positivas sobre envelhecimento correlacionam-se com longevidade aumentada e saúde melhor.
+
+Combater etarismo sistemático exige transformação cultural profunda. Educação intergeracional deve começar precocemente: programas escolares envolvendo idosos, compartilhamento de histórias orais, mentorias recíprocas onde idosos aprendem tecnologia com jovens enquanto transmitem sabedoria vivencial.
+
+Mercado laboral necessita de políticas anti-discriminação rigorosamente aplicadas com penalidades significativas. Processos seletivos devem focar exclusivamente competências, não idade. Ambientes de trabalho intergeracionais, onde experiência encontra inovação, produzem resultados superiores comprovadamente.
+
+Mídia deve representar todas as idades com complexidade e dignidade: idosos que viajam, empreendem, amam apaixonadamente; jovens que lideram, criam, transformam. Narrativas que desafiam estereótipos expandem percepções coletivas e normalizam diversidade etária.
+
+Fundamentalmente, sociedade deve reconhecer que cada fase de vida possui valor único e insubstituível. Juventude oferece energia e perspectivas inovadoras; maturidade traz sabedoria e experiência acumulada. Segregação geracional empobrece todos; integração genuína enriquece coletivamente.`,
+                palavras: 472
+            },
+            {
+                id: 11,
+                titulo: "A Importância da Educação Financeira para os Jovens",
+                categoria: "Redação",
+                data: "2025-03-15",
+                resumo: "Análise da necessidade urgente de letramento financeiro como componente essencial da formação juvenil.",
+                conteudo: `Juventude brasileira entra na vida adulta dramaticamente despreparada financeiramente. Sistema educacional ensina trigonometria avançada mas não como elaborar orçamento básico. Estudantes memorizam tabelas periódicas mas desconhecem funcionamento de juros compostos. Esta lacuna educacional gritante condena gerações sucessivas a ciclos de endividamento crônico e vulnerabilidade econômica.
+
+Consequências são imediatamente visíveis: inadimplência juvenil alcança níveis historicamente recordes. Recém-graduados carregam dívidas de cartões de crédito com juros extorsivos, desconhecendo alternativas de crédito mais inteligentes. Empréstimos estudantis tornam-se fardos financeiros por décadas. Ausência de planejamento básico transforma salários em fluxo contínuo para credores, impedindo acumulação patrimonial ou construção de segurança financeira mínima.
+
+Cultura de consumo amplifica exponencialmente o problema. Marketing sofisticado dirige-se especificamente a públicos jovens, vendendo estilos de vida financeiramente insustentáveis. Instagram e TikTok exibem constantemente padrões de consumo aspiracionais - viagens internacionais, roupas de marca, eletrônicos atualizados - criando pressão social imensa para gastar além de meios reais. Crédito fácil permite consumo imediato mas esconde custos verdadeiros através de parcelamentos que normalizam dívida perpétua como condição existencial.
+
+Desigualdade socioeconômica é perpetuada através de ignorância financeira. Famílias economicamente privilegiadas transmitem conhecimento sobre investimentos, construção de patrimônio, estratégias de otimização fiscal. Jovens de famílias pobres carecem completamente deste capital cultural, permanecendo presos em ciclos de pobreza mesmo quando alcançam educação formal. Conhecimento financeiro funciona como privilégio de classe quando deveria ser direito educacional universal.
+
+Educação financeira genuína transcende mero cálculo de percentuais de juros. Envolve compreensão sistêmica de como economia funciona, pensamento crítico sobre pressões consumistas, planejamento de longo prazo, compreensão de investimentos diversos. Ensina verdade fundamental: liberdade financeira não deriva primariamente de salário alto, mas de disciplina, investimento inteligente e resistência a pressões sociais consumistas.
+
+Implementar educação financeira nas escolas enfrenta resistências institucionais. Currículos já estão sobrecarregados. Professores carecem de formação adequada específica. Porém, urgência justifica completamente esforço necessário: cada geração adequadamente educada financeiramente rompe ciclos familiares de pobreza.
+
+Pais também precisam educar-se para orientar filhos adequadamente. Conversas francas sobre dinheiro, demonstrações práticas de elaboração de orçamento familiar, envolvimento gradual de jovens em decisões financeiras domésticas constroem competência progressivamente.
+
+Educação financeira fundamentalmente empodera. Jovens financeiramente letrados fazem escolhas informadas, resistem a exploração comercial, constroem futuros financeiramente seguros. Sociedade que educa adequadamente juventude sobre finanças investe simultaneamente em estabilidade econômica coletiva e mobilidade social genuína.`,
+                palavras: 441
+            },
+            {
+                id: 12,
+                titulo: "Desafios para a Valorização da Cultura Popular Brasileira",
+                categoria: "Redação",
+                data: "2025-03-20",
+                resumo: "Reflexão sobre ameaças à preservação e reconhecimento das ricas manifestações culturais populares brasileiras.",
+                conteudo: `Cultura popular brasileira - patrimônio imaterial de riqueza incomparável construído ao longo de séculos - enfrenta ameaças existenciais múltiplas. Globalização cultural homogeneizadora, desvalorização institucional sistemática e ausência crônica de políticas preservacionistas efetivas colocam em risco tesouro cultural insubstituível.
+
+Manifestações culturais populares são frequentemente tratadas como folclore pitoresco para turistas, não como expressões artísticas legítimas merecedoras de reconhecimento equivalente a artes eruditas. Congadas, maracatus, fandangos, bumba-meu-boi são exibidos performaticamente em festivais turísticos, mas raramente recebem apoio institucional sustentado. Mestres de cultura tradicional, guardiões de conhecimentos ancestrais transmitidos oralmente, vivem frequentemente em condições econômicas precárias enquanto artistas de cultura de massa acumulam fortunas desproporcionais.
+
+Sistema educacional formal contribui significativamente para desvalorização. Currículos escolares privilegiam desproporcionalmente cultura erudita europeia sobre manifestações culturais locais e regionais. Estudantes conhecem detalhadamente Renascimento italiano mas ignoram completamente patrimônio cultural de suas próprias regiões. Literatura de cordel, causos populares, cantigas de roda desaparecem progressivamente enquanto crianças memorizam poesias de autores europeus distantes.
+
+Urbanização acelerada desestrutura comunidades onde cultura popular tradicionalmente floresceu. Festas tradicionais dependem fundamentalmente de coesão comunitária, conhecimentos transmitidos oralmente através de gerações, espaços físicos de convivência. Êxodo rural massivo e fragmentação urbana moderna rompem estas redes sociais essenciais. Jovens migram para centros urbanos e perdem conexão vital com práticas culturais de origem familiar.
+
+Indústria cultural massificada domina completamente espaço midiático, relegando cultura popular a invisibilidade quase total. Rádios e televisões priorizam exclusivamente produtos culturais padronizados e comercialmente viáveis. Algoritmos de plataformas digitais amplificam sistematicamente conteúdos mainstream, enterrando expressões culturais regionais sob avalanche de entretenimento globalizado.
+
+Políticas culturais governamentais oscilam dramaticamente conforme mudanças políticas, impedindo planejamento estratégico de longo prazo. Leis de incentivo fiscal beneficiam desproporcionalmente grandes produções urbanas com capacidade de navegar burocracia complexa. Grupos comunitários carecem de expertise administrativa para acessar recursos disponíveis.
+
+Preservar cultura popular genuinamente exige reconhecimento fundamental: estas manifestações não são relíquias fossilizadas do passado, mas expressões vivas e evolutivas. Políticas devem garantir: remuneração digna para mestres de cultura, inclusão obrigatória de saberes tradicionais em currículos escolares, espaços físicos adequados para práticas culturais, apoio institucional financeiro consistente e previsível.
+
+Valorizar cultura popular é reconhecer diversidade cultural como riqueza nacional, não problema a ser homogeneizado. Brasil não é monocultura mas mosaico extraordinário de tradições refletindo histórias de povos indígenas, africanos, europeus, asiáticos. Cada manifestação cultural perdida diminui irreversivelmente complexidade que define identidade nacional.`,
+                palavras: 458
+            },
+            {
+                id: 13,
+                titulo: "Caminhos para a Universalização do Saneamento Básico no Brasil",
+                categoria: "Redação",
+                data: "2025-03-25",
+                resumo: "Análise dos obstáculos estruturais e estratégias necessárias para garantir acesso universal a saneamento digno.",
+                conteudo: `Saneamento básico permanece privilégio no Brasil, não direito humano universalizado. Dezenas de milhões de pessoas carecem de acesso a água tratada e coleta adequada de esgoto, condenadas a doenças completamente evitáveis e indignidade cotidiana. Este fracasso civilizacional é particularmente revoltante porque soluções técnicas existem há décadas; o que falta persistentemente é vontade política genuína e priorização de investimento.
+
+Desigualdade é simultaneamente geográfica, racial e socioeconômica. Enquanto bairros centrais urbanos possuem infraestrutura sanitária completa, periferias urbanas e zonas rurais são sistematicamente abandonadas. Populações empobrecidas, desproporcionalmente negras e indígenas, sofrem ausência de saneamento de maneira brutalmente desproporcional. Mortes por doenças hídricas são manifestações diretas de racismo e classismo estruturais.
+
+Consequências para saúde pública são devastadoras e totalmente preveníveis. Doenças diarreicas matam milhares anualmente, maioria absoluta crianças pequenas. Verminoses prejudicam irreversivelmente desenvolvimento cognitivo infantil. Água contaminada dissemina cólera, hepatite, leptospirose. Recursos preciosos de saúde pública que poderiam tratar patologias complexas são desperdiçados tratando enfermidades facilmente preveníveis através de saneamento básico adequado.
+
+Impactos ambientais são igualmente graves e extensos. Esgoto não tratado contamina rios, praias, aquíferos subterrâneos. Ecossistemas aquáticos colapsam progressivamente; pesca artesanal é inviabilizada; turismo é prejudicado. Poluição retorna inevitavelmente para prejudicar as mesmas comunidades que poderiam ter evitado através de tratamento adequado.
+
+Economicamente, ausência de saneamento é desastrosa. Gastos públicos com tratamento de doenças hídricas, perda de produtividade por afastamentos, desvalorização imobiliária massiva, danos ambientais custam bilhões anualmente. Estudos demonstram que cada real investido em saneamento retorna multiplicado em economias de saúde e ganhos de produtividade.
+
+Obstáculos são bem conhecidos: subinvestimento público crônico, gestão administrativa ineficiente de recursos, corrupção endêmica em contratos, ausência de planejamento integrado. Novo marco legal do saneamento promete melhorias através de maior participação privada, mas riscos significativos existem: privatização pode priorizar exclusivamente áreas lucrativas, abandonando populações mais vulneráveis que mais necessitam.
+
+Universalização genuína exige abordagem multifacetada e sustentada. Investimento público massivo e contínuo é absolutamente inegociável - saneamento não pode depender exclusivamente de lógica de mercado. Tecnologias apropriadas para zonas rurais e periferias devem ser desenvolvidas e implementadas; solução única universal não funciona em país de dimensões continentais e realidades socioambientais diversas.
+
+Participação comunitária ativa em planejamento e gestão local aumenta eficácia e apropriação. Educação sanitária deve acompanhar necessariamente infraestrutura física. Fiscalização rigorosa de contratos e execução combate desperdício e corrupção persistentes.
+
+Fundamentalmente, sociedade brasileira deve reconhecer saneamento como direito humano absolutamente fundamental, não mercadoria comercializável. Acesso a água limpa e esgoto tratado determina literalmente se crianças sobrevivem infância, se comunidades prosperam, se ambiente é preservado.`,
+                palavras: 480
+            },
+            {
+                id: 14,
+                titulo: "O Papel do Esporte Como Ferramenta de Transformação Social",
+                categoria: "Redação",
+                data: "2025-03-30",
+                resumo: "Análise do potencial transformador do esporte para promover inclusão, educação e desenvolvimento comunitário sustentável.",
+                conteudo: `Esporte transcende vastamente entretenimento; constitui ferramenta poderosa de transformação social sistematicamente subutilizada. Em comunidades vulneráveis, programas esportivos estruturados oferecem alternativas concretas a violência, constroem disciplina e autoestima, criam oportunidades onde parecem inexistentes. Investimento público e privado em esporte comunitário é investimento direto em futuro mais justo e pacífico.
+
+Para jovens vivendo em contextos de risco social extremo, esporte oferece estrutura vital. Treinos regulares estabelecem rotina saudável, ensinam compromisso, desenvolvem resiliência emocional. Relação com treinadores dedicados proporciona modelos positivos frequentemente ausentes em ambientes familiares desestruturados. Pertencimento a equipe satisfaz necessidade humana fundamental de comunidade, preenchendo vazio que gangues criminosas exploram estrategicamente.
+
+Benefícios transcendem amplamente desenvolvimento físico. Esporte ensina habilidades transferíveis para vida profissional: trabalho colaborativo em equipe, liderança situacional, gestão construtiva de fracasso, celebração genuína de sucessos alheios. Competições ensinam que vitórias significativas requerem preparação meticulosa e esforço sustentado, não sorte. Derrotas inevitáveis ensinam resiliência psicológica. Estas lições moldam caráter fundamentalmente e preparam para desafios profissionais e pessoais futuros.
+
+Potencial inclusivo é especialmente poderoso. Esporte adaptado oferece a pessoas com deficiências oportunidades de superação pessoal, visibilidade social e reconhecimento de capacidades. Mulheres em esportes desafiam diretamente estereótipos limitantes de gênero e inspiram gerações subsequentes. Esporte pode ser espaço democrático onde diferenças sociais, econômicas e raciais momentaneamente dissolvem-se em campo compartilhado.
+
+Comunidades que investem em infraestrutura esportiva pública - quadras poliesportivas, pistas de corrida, piscinas públicas - criam espaços de convivência seguros e saudáveis. Praças esportivas tornam-se centros comunitários onde vizinhos conectam-se socialmente, crianças ocupam-se produtivamente, jovens evitam tentações destrutivas.
+
+Programas esportivos socialmente efetivos compartilham características: são financeiramente acessíveis ou gratuitos, não selecionam exclusivamente talentosos mas acolhem todos independentemente de habilidade, integram educação formal e apoio psicossocial, envolvem ativamente famílias e comunidades amplas.
+
+Empresas privadas e atletas profissionais podem contribuir significativamente. Investimento social corporativo em projetos esportivos comunitários multiplica impacto de recursos. Atletas profissionais visitando projetos inspiram participantes e legitimam esforços.
+
+Políticas públicas devem reconhecer esporte como direito social e investimento estratégico, não luxo dispensável. Educação física escolar deve ser valorizada e adequadamente financiada. Instalações esportivas públicas devem ser construídas, mantidas e distribuídas equitativamente. Profissionais do esporte comunitário merecem remuneração digna e formação pedagógica adequada.
+
+Fundamentalmente, esporte é celebração de potencial humano ilimitado. Cada criança que descobre talento atlético, cada jovem que evita trajetória violenta através de programa esportivo, cada comunidade que se reúne em torno de time local demonstra que investimento em esporte é investimento profundo em humanidade compartilhada.`,
+                palavras: 497
+            }
+        ];
+
+        // Renderizar cards
+        function renderizarRedacoes(filtro = 'todas') {
+            const grid = document.getElementById('redacoes');
+            grid.innerHTML = '';
+
+            const redacoesFiltradas = filtro === 'todas'
+                ? redacoes
+                : redacoes.filter(r => r.categoria === filtro);
+
+            redacoesFiltradas.forEach(redacao => {
+                const card = document.createElement('div');
+                card.className = 'redacao-card';
+                card.onclick = () => abrirModal(redacao);
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-category">${redacao.categoria}</span>
+                        <h3 class="card-title">${redacao.titulo}</h3>
+                        <p class="card-date">${formatarData(redacao.data)}</p>
+                    </div>
+                    <div class="card-body">
+                        <p>${redacao.resumo}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span class="read-btn">Ler completo →</span>
+                        <span class="word-count">${redacao.palavras} palavras</span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtros
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                renderizarRedacoes(this.dataset.filter);
+            });
+        });
+
+        // Modal
+        function abrirModal(redacao) {
+            const modal = document.getElementById('redacaoModal');
+            document.getElementById('modalTitle').textContent = redacao.titulo;
+            document.getElementById('modalCategory').textContent = redacao.categoria.toUpperCase();
+            document.getElementById('modalDate').textContent = formatarData(redacao.data);
+            document.getElementById('modalWords').textContent = `${redacao.palavras} palavras`;
+
+            // Dividir conteúdo em parágrafos
+            const paragrafos = redacao.conteudo.split('\n\n');
+            const htmlConteudo = paragrafos.map(p => `<p>${p}</p>`).join('');
+            document.getElementById('modalBodyContent').innerHTML = htmlConteudo;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModal() {
+            const modal = document.getElementById('redacaoModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fechar modal ao clicar fora
+        document.getElementById('redacaoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                fecharModal();
+            }
+        });
+
+        // Formatar data
+        function formatarData(data) {
+            const date = new Date(data + 'T00:00:00');
+            return date.toLocaleDateString('pt-BR', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        // Inicializar
+        renderizarRedacoes();
+    </script>
+</body>
+</html>
